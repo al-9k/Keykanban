@@ -119,7 +119,7 @@ Enable **TaskCalendar** in Obsidian → Settings → Community plugins.
 
 ## Credits
 
-- **Original plugin** by [孙凡钧 (sunfanjun)](https://github.com/sunfanjun/TaskCalendar) — MIT licensed
+- **Original plugin** by [孙凡钧 (sunfanjun)](https://github.com/AndySuen1/Obsidian-TaskCalendar) — MIT licensed
 - **This fork** by al-9k — keyboard navigation, checklist editor, project emojis, calendar task rendering, data fixes, filter enhancements, and UI refinements
 - Built with AI assistance (Zed AI)
 
