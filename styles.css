@@ -386,6 +386,10 @@
     font-size: 13px;
     color: var(--text-normal);
 }
+.tc-card-done .tc-card-title {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
 .tc-card-date {
     font-size: 11px;
     color: var(--text-muted);

@@ -729,7 +729,7 @@ export class TaskCalendarView extends ItemView {
   ): void {
     (card as unknown as { __tc: CardState }).__tc = { t, manualCtx };
     const overdue = isOverdue(t);
-    card.className = `tc-card tc-prio-${t.priority}${overdue ? " tc-card-overdue" : ""}`;
+    card.className = `tc-card tc-prio-${t.priority}${overdue ? " tc-card-overdue" : ""}${t.status === "done" ? " tc-card-done" : ""}`;
     card.empty();
     card.createDiv({ cls: "tc-card-title", text: t.title });
     const meta = card.createDiv({ cls: "tc-card-meta" });
