@@ -1,0 +1,1270 @@
+/* TaskCalendar plugin styles — all classes prefixed with .tc- */
+
+/* Full-width input inside a modal (no Setting wrapper, no label). */
+.tc-fill-input {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--background-modifier-border);
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+.tc-fill-input:focus {
+    border-color: var(--interactive-accent);
+}
+
+/* Project emoji picker row */
+.tc-project-emoji-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.tc-project-emoji-input {
+    width: 48px;
+    padding: 4px 6px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 18px;
+    text-align: center;
+    outline: none;
+    box-sizing: border-box;
+}
+.tc-project-emoji-input:focus {
+    border-color: var(--interactive-accent);
+}
+.tc-project-emoji-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Emoji grid */
+.tc-emoji-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 10px;
+    max-height: 120px;
+    overflow-y: auto;
+}
+.tc-emoji-option {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid transparent;
+}
+.tc-emoji-option:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-emoji-option.tc-emoji-selected {
+    border-color: var(--interactive-accent);
+    background: var(--background-modifier-hover);
+}
+
+/* Modal: stretch a Setting's input/select to ≥70% of the row, left-aligned. */
+.tc-wide-input .setting-item-control {
+    flex: 1 1 70%;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 6px;
+}
+.tc-wide-input .setting-item-control > input,
+.tc-wide-input .setting-item-control > select {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+}
+
+.tc-view {
+    padding: 0;
+}
+.tc-root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 4px;
+    padding: 6px;
+    box-sizing: border-box;
+}
+
+.tc-row {
+    flex: 0 0 auto;
+}
+.tc-kanban {
+    flex: 1 1 auto;
+    min-height: 200px;
+    display: flex;
+    gap: 6px;
+    overflow: hidden;
+}
+
+/* ---------- Project tabs ---------- */
+.tc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+.tc-tab {
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: var(--background-secondary);
+    color: var(--text-normal);
+    user-select: none;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.tc-tab:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-tab.tc-active {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+.tc-tab.tc-trash {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    opacity: 0.7;
+    background: transparent;
+}
+.tc-tab.tc-trash:hover {
+    opacity: 1;
+    background: var(--background-modifier-hover);
+}
+.tc-tab.tc-trash svg {
+    width: 14px;
+    height: 14px;
+}
+.tc-tab.tc-add {
+    opacity: 0.85;
+    border: 1px dashed var(--background-modifier-border);
+    background: transparent;
+}
+.tc-tab.tc-add:hover {
+    opacity: 1;
+}
+
+/* Trash modal */
+.tc-trash-modal h3 {
+    margin: 0 0 12px;
+}
+.tc-trash-empty {
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 8px 0 16px;
+}
+.tc-trash-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 360px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}
+.tc-trash-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: var(--background-secondary);
+}
+.tc-trash-row:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-trash-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    word-break: break-word;
+}
+.tc-trash-row .tc-btn-icon {
+    padding: 4px;
+}
+.tc-btn-danger {
+    color: var(--text-error, #e34935);
+}
+.tc-btn-danger:hover {
+    background: rgba(227, 73, 53, 0.15);
+    color: var(--text-error, #e34935);
+}
+.tc-tab.tc-tab-dragging {
+    opacity: 0.4;
+}
+.tc-tab.tc-tab-drop-before {
+    box-shadow: inset 3px 0 0 0 var(--interactive-accent);
+}
+.tc-tab.tc-tab-drop-after {
+    box-shadow: inset -3px 0 0 0 var(--interactive-accent);
+}
+
+/* ---------- Toolbar ---------- */
+.tc-toolbar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+.tc-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--background-secondary);
+    border: none;
+    cursor: pointer;
+    color: var(--text-normal);
+    font-size: 13px;
+    white-space: nowrap;
+}
+.tc-btn:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-btn-cta {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+    margin-left: auto;
+}
+.tc-btn-cta:hover {
+    background: var(--interactive-accent-hover);
+}
+.tc-search {
+    flex: 1;
+    min-width: 100px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    color: var(--text-normal);
+    font-size: 13px;
+}
+.tc-chip {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+    font-size: 12px;
+    cursor: pointer;
+}
+.tc-chip:hover {
+    background: var(--background-modifier-border);
+}
+
+/* ---------- Kanban ---------- */
+.tc-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--background-secondary);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Column colors from Elysian palette */
+.tc-kanban > .tc-col:nth-child(1) {
+    background-color: color-mix(
+        in srgb,
+        var(--blue-color, #5cc1d7) 15%,
+        transparent
+    ) !important;
+    border-color: color-mix(
+        in srgb,
+        var(--blue-color, #5cc1d7) 25%,
+        transparent
+    ) !important;
+}
+.tc-kanban > .tc-col:nth-child(2) {
+    background-color: color-mix(
+        in srgb,
+        var(--orange-color, #e34521) 15%,
+        transparent
+    ) !important;
+    border-color: color-mix(
+        in srgb,
+        var(--orange-color, #e34521) 25%,
+        transparent
+    ) !important;
+}
+.tc-kanban > .tc-col:nth-child(3) {
+    background-color: color-mix(
+        in srgb,
+        var(--yellow-color, #e3b734) 15%,
+        transparent
+    ) !important;
+    border-color: color-mix(
+        in srgb,
+        var(--yellow-color, #e3b734) 25%,
+        transparent
+    ) !important;
+}
+.tc-kanban > .tc-col:nth-child(4) {
+    background-color: color-mix(
+        in srgb,
+        var(--green-color, #81b567) 15%,
+        transparent
+    ) !important;
+    border-color: color-mix(
+        in srgb,
+        var(--green-color, #81b567) 25%,
+        transparent
+    ) !important;
+}
+
+.tc-col-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 13px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    background: var(--background-secondary-alt, var(--background-secondary));
+}
+.tc-col-name {
+    color: var(--text-normal);
+}
+.tc-col-count {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 12px;
+}
+.tc-col-list {
+    flex: 1;
+    padding: 8px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 80px;
+}
+.tc-col-list.tc-drop-hover {
+    background: var(--background-modifier-hover);
+}
+
+.tc-card {
+    padding: 8px 10px;
+    background: var(--background-primary);
+    border-radius: 6px;
+    cursor: grab;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    border: 1px solid transparent;
+    transition: border-color 100ms;
+}
+.tc-card:hover {
+    border-color: var(--background-modifier-border);
+}
+.tc-card:active {
+    cursor: grabbing;
+}
+.tc-card.tc-dragging {
+    opacity: 0.45;
+}
+.tc-card.tc-card-drop-before {
+    box-shadow: inset 0 3px 0 0 var(--interactive-accent);
+}
+.tc-card.tc-card-drop-after {
+    box-shadow: inset 0 -3px 0 0 var(--interactive-accent);
+}
+.tc-card-title {
+    font-weight: 500;
+    word-break: break-word;
+    font-size: 13px;
+    color: var(--text-normal);
+}
+.tc-card-date {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+.tc-card-proj {
+    font-size: 11px;
+    padding: 1px 8px;
+    background: var(--background-modifier-border);
+    border-radius: 4px;
+    color: var(--text-muted);
+}
+.tc-card-cb {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+/* Card meta row (priority chip / date / project chip) */
+.tc-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    align-items: center;
+    margin-top: 6px;
+}
+
+/* Priority colors — applied both to the card (left border) and to the chip.
+   Colors come from CSS custom properties set on .tc-view by the settings tab. */
+.tc-card.tc-prio-high {
+    border-left: 3px solid var(--tc-prio-high);
+    padding-left: 7px;
+}
+.tc-card.tc-prio-normal {
+    border-left: 3px solid var(--tc-prio-normal);
+    padding-left: 7px;
+}
+.tc-card.tc-prio-low {
+    border-left: 3px solid var(--tc-prio-low);
+    padding-left: 7px;
+}
+/* tc-prio-none on card: no border */
+
+.tc-card-prio {
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 4px;
+    color: #fff;
+    font-weight: 500;
+}
+.tc-card-prio.tc-prio-high {
+    background: var(--tc-prio-high);
+}
+.tc-card-prio.tc-prio-normal {
+    background: var(--tc-prio-normal);
+}
+.tc-card-prio.tc-prio-low {
+    background: var(--tc-prio-low);
+}
+.tc-card-prio.tc-prio-none {
+    background: #888;
+}
+
+/* Priority shown as a small flag icon on the card; color = priority. */
+.tc-card-prio-icon {
+    display: inline-flex;
+    align-items: center;
+}
+.tc-card-prio-icon svg {
+    width: 13px;
+    height: 13px;
+}
+.tc-card-prio-icon.tc-prio-high {
+    color: var(--tc-prio-high);
+}
+.tc-card-prio-icon.tc-prio-normal {
+    color: var(--tc-prio-normal);
+}
+.tc-card-prio-icon.tc-prio-low {
+    color: var(--tc-prio-low);
+}
+.tc-card-prio-icon.tc-prio-none {
+    color: var(--text-muted);
+}
+
+/* Overdue: red-tinted card + warning badge in meta row. */
+.tc-card.tc-card-overdue {
+    background: var(--tc-overdue-bg);
+    box-shadow: inset 0 0 0 1px var(--tc-overdue-border);
+}
+.tc-card.tc-card-overdue .tc-card-date {
+    color: var(--tc-overdue);
+    font-weight: 600;
+}
+.tc-card-overdue-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: var(--tc-overdue);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    line-height: 1.4;
+}
+.tc-card-overdue-icon {
+    display: inline-flex;
+    align-items: center;
+}
+.tc-card-overdue-icon svg {
+    width: 11px;
+    height: 11px;
+}
+
+/* ---------- New-task modal: heading + title input + icon row ---------- */
+.tc-newtask-modal .tc-newtask-heading {
+    margin: 0 32px 12px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-normal);
+}
+.tc-newtask-title {
+    width: 100%;
+    font-size: 18px;
+    padding: 8px 4px;
+    border: none;
+    border-bottom: 1px solid var(--background-modifier-border);
+    background: transparent;
+    color: var(--text-normal);
+    outline: none;
+    margin-bottom: 14px;
+    box-sizing: border-box;
+}
+.tc-newtask-title:focus {
+    border-bottom-color: var(--interactive-accent);
+}
+
+.tc-newtask-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.tc-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--background-secondary);
+    cursor: pointer;
+    color: var(--text-normal);
+    user-select: none;
+}
+.tc-icon-btn:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-icon-btn .tc-icon {
+    display: inline-flex;
+    align-items: center;
+}
+.tc-icon-btn .tc-icon svg {
+    width: 14px;
+    height: 14px;
+}
+.tc-icon-btn .tc-icon-label {
+    font-size: 12px;
+}
+/* Tint the priority icon by selected priority */
+.tc-icon-btn.tc-prio-high .tc-icon {
+    color: var(--tc-prio-high);
+}
+.tc-icon-btn.tc-prio-normal .tc-icon {
+    color: var(--tc-prio-normal);
+}
+.tc-icon-btn.tc-prio-low .tc-icon {
+    color: var(--tc-prio-low);
+}
+.tc-icon-btn.tc-prio-none .tc-icon {
+    color: var(--text-muted);
+}
+
+/* Discord button: muted by default, brand-tinted when a URL is set. */
+.tc-icon-btn.tc-discord-btn .tc-icon {
+    color: var(--text-muted);
+}
+.tc-icon-btn.tc-discord-btn.tc-discord-set .tc-icon {
+    color: #5865f2;
+}
+.tc-icon-btn.tc-discord-btn.tc-discord-set {
+    color: #5865f2;
+}
+
+.tc-discord-popover {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 320px;
+}
+.tc-discord-input {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--background-modifier-border);
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 12px;
+    outline: none;
+    box-sizing: border-box;
+}
+.tc-discord-input:focus {
+    border-color: var(--interactive-accent);
+}
+.tc-discord-btns {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+.tc-discord-btns .tc-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Discord chip on the kanban card. */
+.tc-card-discord {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    color: #5865f2;
+}
+.tc-card-discord svg {
+    width: 13px;
+    height: 13px;
+}
+.tc-card-discord:hover {
+    opacity: 0.8;
+}
+
+/* Date popover */
+.tc-date-popover {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 320px;
+}
+.tc-date-popover input[type="date"],
+.tc-date-popover input[type="time"],
+.tc-date-popover input[type="number"] {
+    padding: 4px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--background-modifier-border);
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 12px;
+    min-width: 0;
+    width: 100%;
+}
+.tc-date-popover input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+.tc-date-popover input[type="number"]::-webkit-outer-spin-button,
+.tc-date-popover input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.tc-date-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--background-secondary);
+}
+.tc-date-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.tc-date-grid {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 6px 8px;
+    align-items: center;
+}
+.tc-date-grid-label {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+.tc-date-grid-input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.tc-date-grid-hint {
+    color: var(--text-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+.tc-btn-ghost {
+    padding: 2px 6px;
+    font-size: 11px;
+    background: transparent;
+    border: 1px solid var(--background-modifier-border);
+    color: var(--text-muted);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.tc-btn-ghost:hover {
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+}
+.tc-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    flex: 0 0 auto;
+}
+.tc-btn-icon svg {
+    width: 14px;
+    height: 14px;
+}
+.tc-date-popover-btns {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+/* Embedded mini calendar inside the date popover */
+.tc-date-popover-cal .tc-calendar {
+    padding: 6px;
+    background: var(--background-primary);
+}
+.tc-date-popover-cal .tc-cal-cell {
+    min-height: 26px;
+    padding: 2px;
+    font-size: 11px;
+}
+.tc-date-popover-cal .tc-cal-day {
+    font-size: 11px;
+}
+.tc-date-popover-cal .tc-cal-nav,
+.tc-date-popover-cal .tc-cal-today {
+    font-size: 12px;
+    padding: 2px 8px;
+}
+.tc-date-popover-cal .tc-cal-day {
+    font-size: 11px;
+}
+
+.tc-date-week-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--background-secondary);
+}
+.tc-date-week-row input[type="checkbox"] {
+    margin: 0;
+    accent-color: var(--interactive-accent);
+}
+.tc-date-week-label {
+    font-size: 12px;
+    color: var(--text-normal);
+    cursor: pointer;
+}
+
+/* ---------- Sort popover ---------- */
+/* ---------- Calendar ---------- */
+.tc-cal-row {
+    flex: 0 0 auto;
+}
+.tc-calendar {
+    background: var(--background-secondary);
+    border-radius: 8px;
+    padding: 6px;
+}
+.tc-cal-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+.tc-cal-month {
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+    font-size: 13px;
+}
+.tc-cal-month-clickable {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+.tc-cal-month-clickable:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-cal-nav,
+.tc-cal-today {
+    padding: 2px 10px;
+    background: var(--background-primary);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-normal);
+    font-size: 13px;
+}
+.tc-cal-nav:hover,
+.tc-cal-today:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+.tc-cal-weekday {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 4px 0;
+}
+.tc-cal-cell {
+    position: relative;
+    height: 64px;
+    padding: 3px;
+    background: var(--background-primary);
+    border-radius: 1px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    font-size: 11px;
+    user-select: none;
+    overflow: hidden;
+}
+.tc-cal-cell:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-cal-out {
+    opacity: 0.35;
+}
+.tc-cal-today-cell {
+    box-shadow: inset 0 0 0 2px var(--interactive-accent);
+}
+.tc-cal-selected {
+    background: var(--interactive-accent) !important;
+    color: var(--text-on-accent);
+}
+.tc-cal-day {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    z-index: 1;
+}
+
+.tc-cal-tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-top: 14px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+.tc-cal-task {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 3px;
+    border-radius: 1px;
+    font-size: 10px;
+    line-height: 1.3;
+    min-width: 0;
+}
+.tc-cal-emoji {
+    font-size: 9px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.tc-cal-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 13px;
+    border-radius: 1px;
+    font-size: 8px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: #fff;
+}
+.tc-cal-status-none {
+    background: var(--blue-color, #5cc1d7);
+}
+.tc-cal-status-open {
+    background: var(--orange-color, #e34521);
+}
+.tc-cal-status-in-progress {
+    background: var(--yellow-color, #e3b734);
+}
+.tc-cal-status-done {
+    background: var(--green-color, #81b567);
+}
+.tc-cal-task-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+}
+.tc-cal-task-done .tc-cal-task-title {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+.tc-cal-task-more {
+    font-size: 9px;
+    color: var(--text-accent);
+    padding-left: 2px;
+    cursor: pointer;
+}
+.tc-cal-task-more:hover {
+    text-decoration: underline;
+}
+
+/* Calendar task popover */
+.tc-cal-popover {
+    min-width: 200px;
+    max-width: 300px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 6px;
+}
+.tc-cal-popover-date {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+.tc-cal-popover .tc-cal-task {
+    padding: 2px 4px;
+    margin: 1px 0;
+}
+.tc-cal-popover-task {
+    cursor: pointer;
+    border-radius: 2px;
+}
+.tc-cal-popover-task:hover {
+    background: var(--background-modifier-hover);
+}
+
+.tc-cal-drop-hover {
+    outline: 2px dashed var(--interactive-accent);
+    outline-offset: -2px;
+    background: var(--background-modifier-hover);
+}
+
+/* ---------- Sort popover ---------- */
+.tc-popover {
+    position: fixed;
+    z-index: 1000;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    padding: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.tc-sort-popover {
+    min-width: 220px;
+}
+.tc-sort-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 8px;
+}
+.tc-sort-row + .tc-sort-row {
+    border-top: 1px solid var(--background-modifier-border);
+}
+.tc-sort-label {
+    color: var(--text-normal);
+    font-size: 13px;
+    white-space: nowrap;
+}
+.tc-sort-btns {
+    display: flex;
+    gap: 4px;
+}
+.tc-sort-btn {
+    padding: 3px 10px;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-normal);
+    font-size: 12px;
+}
+.tc-sort-btn:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-sort-btn.tc-active {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+    border-color: var(--interactive-accent);
+}
+
+/* ---------- Filter popover ---------- */
+.tc-filter-popover {
+    min-width: 320px;
+}
+.tc-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px;
+}
+.tc-filter-row + .tc-filter-row {
+    border-top: 1px solid var(--background-modifier-border);
+}
+.tc-filter-label {
+    color: var(--text-normal);
+    font-size: 13px;
+    white-space: nowrap;
+    min-width: 48px;
+}
+.tc-filter-btns {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    flex: 1;
+    justify-content: flex-start;
+}
+.tc-filter-proj-btns {
+    flex: 0 1 auto;
+    max-width: 240px;
+}
+.tc-filter-btn {
+    padding: 3px 10px;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-normal);
+    font-size: 12px;
+}
+.tc-filter-btn:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-filter-btn.tc-active {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+    border-color: var(--interactive-accent);
+}
+.tc-filter-clear-row {
+    justify-content: flex-end;
+}
+.tc-filter-clear {
+    padding: 3px 10px;
+    background: transparent;
+    border: 1px dashed var(--background-modifier-border);
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+.tc-filter-clear:hover {
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+}
+
+/* ---------- Year / month picker (opens from calendar header label) ---------- */
+.tc-ym-popover {
+    min-width: 220px;
+    padding: 8px;
+}
+.tc-ym-year-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.tc-ym-year-input {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 3px 4px;
+    border-radius: 4px;
+    border: 1px solid var(--background-modifier-border);
+    background: var(--background-primary);
+    color: var(--text-normal);
+    outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+.tc-ym-year-input::-webkit-outer-spin-button,
+.tc-ym-year-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.tc-ym-year-input:focus {
+    border-color: var(--interactive-accent);
+}
+.tc-ym-grid-toggle {
+    font-size: 12px;
+    min-width: 28px;
+}
+.tc-ym-grid-toggle.tc-active {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+.tc-ym-year-grid .tc-ym-month-cell {
+    font-size: 11px;
+}
+.tc-ym-month-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+}
+.tc-ym-month-cell {
+    text-align: center;
+    padding: 6px 0;
+    background: var(--background-primary);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-normal);
+    user-select: none;
+}
+.tc-ym-month-cell:hover {
+    background: var(--background-modifier-hover);
+}
+.tc-ym-month-cell.tc-active {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+
+/* ---------- Settings tab footer (author + version) ---------- */
+.tc-settings-footer {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--background-modifier-border);
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.tc-settings-author {
+    font-weight: 500;
+}
+.tc-settings-version {
+    font-family: var(--font-monospace);
+}
+.tc-settings-repo-row {
+    font-size: 11px;
+}
+.tc-settings-repo-link {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+.tc-settings-repo-link:hover {
+    color: var(--text-accent);
+    text-decoration: underline;
+}
+
+/* ---------- New task modal body + checklist ---------- */
+.tc-newtask-body-wrapper {
+    margin-bottom: 12px;
+}
+.tc-body-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+.tc-newtask-body {
+    width: 100%;
+    min-height: 80px;
+    padding: 8px 10px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 1px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 13px;
+    font-family: var(--font-text);
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+}
+.tc-newtask-body:focus {
+    border-color: var(--interactive-accent);
+}
+
+/* Checklist */
+.tc-checklist-section {
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 1px;
+    padding: 6px 10px;
+    background: var(--background-primary);
+}
+.tc-checklist-items {
+    max-height: 200px;
+    overflow-y: auto;
+}
+.tc-checklist-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+.tc-checklist-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.tc-checklist-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+}
+.tc-checklist-row input[type="checkbox"] {
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--interactive-accent);
+    flex-shrink: 0;
+}
+.tc-checklist-text {
+    font-size: 13px;
+    font-family: var(--font-interface);
+    color: var(--text-normal);
+    cursor: text;
+    padding: 2px 0;
+}
+.tc-checklist-text.tc-checklist-done {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+.tc-checklist-edit-input {
+    width: 100%;
+    padding: 1px 4px;
+    border: 1px solid var(--interactive-accent);
+    border-radius: 1px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 13px;
+    font-family: var(--font-interface);
+    outline: none;
+}
+.tc-checklist-add-row {
+    margin-top: 6px;
+}
+.tc-checklist-add-input {
+    width: 100%;
+    padding: 4px 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 1px;
+    background: var(--background-secondary);
+    color: var(--text-normal);
+    font-size: 13px;
+    font-family: var(--font-interface);
+    box-sizing: border-box;
+    outline: none;
+}
+.tc-checklist-add-input:focus {
+    border-color: var(--interactive-accent);
+}

@@ -1,0 +1,9 @@
+{
+  "id": "task-calendar",
+  "name": "TaskCalendar",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Keyboard-driven kanban + calendar with inline checklist editor and vim-style navigation. Forked from sunfanjun/TaskCalendar.",
+  "author": "ninonino (forked from 孙凡钧)",
+  "isDesktopOnly": false
+}
